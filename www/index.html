@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>Cloud Upload</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Cloud Upload beranda">
+          <span class="brand-mark" aria-hidden="true">↑</span>
+          <span>cloud<span class="brand-accent">upload</span></span>
+        </a>
+        <span class="secure-label"><span class="secure-dot"></span> Foto tetap milikmu</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">SATU FOTO, SATU TUJUAN</p>
+        <h1>Cadangkan fotomu<br><span>langsung ke MEGA.</span></h1>
+        <p class="intro-copy">Pilih foto, hubungkan akun MEGA, lalu unggah langsung.</p>
+      </section>
+
+      <section class="panel photo-panel" aria-labelledby="photo-heading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">LANGKAH 01</p>
+            <h2 id="photo-heading">Pilih foto</h2>
+          </div>
+          <span class="step-number">01</span>
+        </div>
+        <label class="dropzone" id="dropzone" for="photo-input">
+          <input id="photo-input" type="file" accept="image/*">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4"/></svg>
+          </span>
+          <span class="drop-title" id="drop-title">Ketuk untuk memilih foto</span>
+          <span class="drop-hint" id="drop-hint">JPG, PNG, atau format gambar lain</span>
+          <img id="photo-preview" alt="Pratinjau foto yang dipilih" hidden>
+        </label>
+      </section>
+
+      <section class="panel destinations-panel" aria-labelledby="destination-heading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">LANGKAH 02</p>
+            <h2 id="destination-heading">Tujuan unggahan</h2>
+          </div>
+          <span class="step-number">02</span>
+        </div>
+
+        <div class="service-list">
+          <article class="service-card mega-card" data-provider="mega">
+            <label class="service-select">
+              <input id="mega-toggle" class="destination-toggle" type="checkbox" value="mega" aria-label="Pilih MEGA" checked>
+              <span class="service-icon mega-icon" aria-hidden="true">M</span>
+              <span class="service-info"><strong>MEGA</strong><small id="mega-status" class="service-status">Belum terhubung</small></span>
+            </label>
+            <button id="mega-connect" class="connect-button" type="button">Hubungkan</button>
+            <div class="mega-fields">
+              <input id="mega-email" type="email" autocomplete="username" placeholder="Email akun MEGA" aria-label="Email akun MEGA">
+              <input id="mega-password" type="password" autocomplete="current-password" placeholder="Kata sandi MEGA" aria-label="Kata sandi akun MEGA">
+              <label class="remember-session"><input id="remember-mega-session" type="checkbox" checked> Ingat sesi di perangkat ini</label>
+            </div>
+          </article>
+        </div>
+        <p class="settings-note">Kata sandi tidak disimpan. Jika opsi ingat sesi aktif, token sesi login disimpan di perangkat ini; jangan aktifkan pada perangkat bersama.</p>
+      </section>
+
+      <section class="upload-area" aria-labelledby="upload-heading">
+        <div>
+          <p class="step-label">LANGKAH 03</p>
+          <h2 id="upload-heading">Siap mengunggah?</h2>
+          <p id="upload-hint">Pilih foto untuk diunggah ke MEGA.</p>
+        </div>
+        <button id="upload-button" class="primary-button" type="button" disabled>
+          <span>Unggah foto</span><span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" aria-label="Hasil unggahan" hidden></section>
+      <p class="privacy-note">Foto diunggah langsung ke MEGA. Login MEGA tidak disimpan dan koneksi akun berakhir saat sesi ditutup. Gunakan aplikasi melalui HTTPS.</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
